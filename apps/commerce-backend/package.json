@@ -7,6 +7,7 @@
     "dev": "XDG_CONFIG_HOME=.cache medusa develop",
     "lint": "pnpm exec eslint src medusa-config.ts",
     "start": "XDG_CONFIG_HOME=.cache medusa start",
+    "test": "pnpm exec tsx --test src/modules/tenant/service.test.ts",
     "typecheck": "pnpm exec tsc --noEmit"
   },
   "dependencies": {

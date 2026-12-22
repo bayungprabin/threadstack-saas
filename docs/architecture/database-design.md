@@ -1,5 +1,9 @@
 # Database Design and Ownership
 
+## Implemented tenant data
+
+The Medusa 2.20.0 tenant module currently owns `tenant`, `tenant_member`, `tenant_domain`, and `store_profile`. It enforces unique live tenant slugs, membership pairs, hostnames, and one store profile per tenant. PostgreSQL RLS applies to these four tables. Other SaaS models and Medusa ownership mappings described below remain planned.
+
 ## Ownership rule
 
 Every tenant-owned record has a server-derived tenant owner. Ownership is represented explicitly, not inferred only from names, URLs, or client input. PostgreSQL is shared, but data ownership is not.
@@ -36,12 +40,13 @@ erDiagram
   TENANT_CUSTOMER }o--|| CUSTOMER : maps
 ```
 
-Core SaaS fields:
+Planned and implemented SaaS fields:
 
-- `tenant`: opaque ID, immutable slug, lifecycle status, display name, timestamps, suspension metadata.
-- `domain`: normalized hostname, domain type (`platform_subdomain` or `custom`), verification state, canonical redirect target, unique active hostname.
-- `tenant_commerce_config`: `tenant_id` plus unique Medusa Store, sales channel, region, stock location, and publishable API-key IDs.
-- `tenant_member`: tenant/user pair, role, status, invitation and revocation timestamps; unique `(tenant_id, user_id)`.
+- `tenant`: opaque ID, immutable-through-service slug, lifecycle status, display name, timestamps, suspension metadata.
+- `domain`: normalized hostname, domain type (`platform_subdomain` or `custom`), verification state, canonical redirect target, unique live hostname.
+- `tenant_commerce_config`: `tenant_id` plus unique Medusa Store, sales channel, region, stock location, and publishable API-key IDs. This model is not implemented yet.
+- `tenant_member`: tenant and opaque principal pair, role, status, invitation and revocation timestamps; unique `(tenant_id, principal_id)`.
+- `store_profile`: tenant display name, description, logo URL, support email, and support phone; one live profile per tenant.
 - `tenant_customer`: tenant/customer pair, customer auth reference, lifecycle state; unique `(tenant_id, customer_id)` and unique `customer_id` for v1's tenant-local identity decision.
 - `payment_configuration`: provider code, encrypted credential envelope or external-secret reference, status, key version, webhook configuration reference. Never persist plaintext credentials.
 - `theme_revision` and `page_revision`: schema version, validated JSON document, content hash, author, immutable publication metadata.
@@ -49,7 +54,7 @@ Core SaaS fields:
 
 ## Medusa links and mapping constraints
 
-Create custom module links where the installed Medusa version exposes the needed linkable models. At minimum, use links or mapping records for tenant-to-product and tenant-customer ownership. The mapping must enforce one tenant per product in v1. Do not rely on the absence of a link as proof that a record is public.
+The implemented Module Link relates a tenant store profile to a Medusa Store. Tenant-to-product and tenant-customer ownership links are planned; the mapping must enforce one tenant per product in v1. Do not rely on the absence of a link as proof that a record is public.
 
 The database must enforce:
 
@@ -65,7 +70,7 @@ Module-link tables are owned by Medusa's link system. They store identifiers and
 
 ## Row-level security strategy
 
-RLS protects custom SaaS tables only. At the start of each tenant-scoped transaction, the application sets a transaction-local tenant context. Policies permit rows whose `tenant_id` equals that setting; platform jobs use a narrowly scoped service role and must log their access.
+RLS currently protects the four custom tenant tables only. At the start of each service transaction, the application sets transaction-local `app.platform_access`, `app.tenant_id`, and `app.request_host` settings. Tenant policies permit rows for the current tenant; a separate read policy allows lookup of the active, verified domain matching the request host. Platform access is enabled only by trusted server-side service methods. The application database role must not be a superuser or have `BYPASSRLS`.
 
 Do not enable RLS on Medusa core tables initially. Medusa workflows, migrations, background jobs, and administrative operations are not designed around this application-specific session context. Core-data isolation is enforced by tenant mappings, scoped Query filters, workflow assertions, and integration tests. This decision is revisited only after validating the exact installed Medusa release with representative workflows.
 

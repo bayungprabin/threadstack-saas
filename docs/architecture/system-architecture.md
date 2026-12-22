@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-This is the Phase 1 architecture baseline for a shared-infrastructure, multi-tenant clothing commerce platform for Nepal. The repository contains no installed dependencies at the time of writing. In particular, no Medusa package version can be verified locally. Before any backend work begins, pin Medusa v2 in the workspace and verify every referenced API against that installed version's types and documentation.
+This document describes the architecture baseline for a shared-infrastructure, multi-tenant clothing commerce platform for Nepal. The commerce backend currently uses Medusa 2.20.0. Its first custom module implements tenant, membership, domain, and store-profile data, RLS for those custom tables, host-based Store API gating, and a tenant-profile-to-Store Module Link. Tenant-aware commerce mappings, vendor APIs, storefronts, and payments remain future work.
 
 The first release supports one independent storefront per vendor, NPR, Nepal, and cash on delivery. eSewa and Khalti are planned as tenant-credentialed payment providers. A vendor is a tenant; this is not a marketplace or multi-vendor cart.
 
@@ -13,7 +13,7 @@ The first release supports one independent storefront per vendor, NPR, Nepal, an
 | `apps/storefront`    | Host-resolved public Next.js storefront, server rendering, storefront BFF routes, checkout UI, and theme rendering. |
 | `apps/dashboard`     | Tenant-aware vendor portal for catalog, inventory, orders, customers, configuration, and page editing.              |
 | `apps/admin`         | Platform-only operations console for tenant lifecycle, compliance, domains, support, and platform reporting.        |
-| `apps/medusa`        | Medusa v2 application, custom SaaS modules, workflows, API routes, providers, subscribers, migrations, and jobs.    |
+| `apps/commerce-backend` | Medusa v2 application, custom SaaS modules, workflows, API routes, providers, subscribers, migrations, and jobs. |
 | `packages/contracts` | Strict Zod schemas and inferred TypeScript contracts shared across applications.                                    |
 | `packages/tenant`    | Tenant context types, host validation, authorization policy helpers, and test fixtures.                             |
 | `packages/theme`     | Versioned page schema, block registry, renderer contracts, and theme-token validation.                              |

@@ -21,9 +21,9 @@ Medusa v2 module isolation prohibits direct cross-module model/service access. U
 
 Payment providers are registered application-wide while enabled per region. Vendor credentials must not be static environment configuration if each vendor supplies credentials; resolve them from encrypted tenant configuration only after cart/order ownership is proven.
 
-## Version gate
+## Medusa version and remaining verification
 
-Before implementation, add and pin the exact Medusa v2 packages with pnpm. Record their versions and verify the installed types/API contracts for:
+The installed Medusa framework, CLI, and commerce packages are pinned to 2.20.0. The tenant module uses the verified module, DML, service factory, migration, middleware, Module Link, and workflow APIs for that version. Verify the remaining APIs against the installed types and documentation before implementing:
 
 - Store creation and Store linkable models;
 - sales-channel, stock-location, region, API-key, product, customer, cart, and order link/query behavior;
