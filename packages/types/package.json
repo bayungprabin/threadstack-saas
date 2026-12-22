@@ -1,0 +1,16 @@
+{
+  "name": "@threadstack/types",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "devDependencies": {
+    "@threadstack/config": "workspace:*"
+  },
+  "scripts": {
+    "build": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint src",
+    "typecheck": "pnpm exec tsc --noEmit"
+  }
+}

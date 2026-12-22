@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+allowBuilds:
+  '@medusajs/telemetry': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  msgpackr-extract: true
+  protobufjs: true
+  sharp: true

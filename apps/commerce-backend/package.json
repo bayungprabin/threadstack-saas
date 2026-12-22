@@ -1,0 +1,28 @@
+{
+  "name": "@threadstack/commerce-backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "XDG_CONFIG_HOME=.cache medusa build",
+    "dev": "XDG_CONFIG_HOME=.cache medusa develop",
+    "lint": "pnpm exec eslint src medusa-config.ts",
+    "start": "XDG_CONFIG_HOME=.cache medusa start",
+    "typecheck": "pnpm exec tsc --noEmit"
+  },
+  "dependencies": {
+    "@medusajs/framework": "2.20.0",
+    "@medusajs/medusa": "2.20.0",
+    "@threadstack/schemas": "workspace:*",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@threadstack/config": "workspace:*",
+    "@types/node": "22.15.34",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "ts-node": "10.9.2",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3"
+  }
+}

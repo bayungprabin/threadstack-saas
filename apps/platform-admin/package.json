@@ -1,0 +1,28 @@
+{
+  "name": "@threadstack/platform-admin",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev --port 3002",
+    "lint": "pnpm exec eslint src next.config.ts",
+    "start": "next start --port 3002",
+    "typecheck": "pnpm exec tsc --noEmit"
+  },
+  "dependencies": {
+    "@threadstack/schemas": "workspace:*",
+    "@threadstack/ui": "workspace:*",
+    "next": "15.5.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@threadstack/config": "workspace:*",
+    "@tailwindcss/postcss": "4.1.11",
+    "@types/node": "22.15.34",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "tailwindcss": "4.1.11",
+    "typescript": "5.8.3"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@threadstack/config/typescript/nextjs",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

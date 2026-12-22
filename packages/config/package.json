@@ -1,0 +1,19 @@
+{
+  "name": "@threadstack/config",
+  "version": "0.1.0",
+  "private": true,
+  "files": [
+    "*.json",
+    "*.mjs"
+  ],
+  "exports": {
+    "./typescript/base": "./typescript/base.json",
+    "./typescript/nextjs": "./typescript/nextjs.json",
+    "./typescript/node": "./typescript/node.json",
+    "./eslint": "./eslint/base.mjs"
+  },
+  "scripts": {
+    "lint": "pnpm exec prettier --check .",
+    "typecheck": "node --check eslint/base.mjs"
+  }
+}

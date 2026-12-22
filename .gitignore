@@ -1,0 +1,17 @@
+node_modules/
+.turbo/
+.next/
+.medusa/
+.cache/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+!*.env.example
+!.env.example
+.DS_Store
+*.log
+infrastructure/docker/postgres-data/
+infrastructure/docker/redis-data/
