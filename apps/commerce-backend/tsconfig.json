@@ -2,7 +2,6 @@
   "extends": "@threadstack/config/typescript/node",
   "compilerOptions": {
     "allowJs": true,
-    "baseUrl": ".",
     "noEmit": true
   },
   "include": ["src/**/*.ts", "medusa-config.ts"],
